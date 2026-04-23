@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodDash</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🍜 FoodDash</div>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Cart <span id="cart-count">0</span></button>
+  </header>
+
+  <section class="hero">
+    <h1>Order Delicious Food</h1>
+    <p>From your favourite restaurants, delivered fast!</p>
+  </section>
+
+  <section class="add-dish-section">
+    <h2>➕ Add a New Dish</h2>
+    <div class="add-form">
+      <select id="add-restaurant">
+        <option value="bangladeshi">Bangladeshi</option>
+        <option value="indian">Indian</option>
+        <option value="chinese">Chinese</option>
+        <option value="continental">Continental</option>
+      </select>
+      <input type="text" id="add-name" placeholder="Dish name" />
+      <input type="number" id="add-price" placeholder="Price (৳)" min="1" />
+      <button onclick="addDish()">Add Dish</button>
+    </div>
+  </section>
+
+  <main id="restaurants-container"></main>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h2>🛒 Your Cart</h2>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Total:</span>
+        <span id="cart-total">৳0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
